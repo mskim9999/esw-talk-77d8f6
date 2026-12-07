@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>에너지절감SW 간담회 발표 연습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{color-scheme:light;--ink:#1a1a1a;--sub:#5b636e;--line:#e1e4e8;--chip:#d4d9df;--blue:#1256a0;--blue2:#0f4c8f;--bar:#212121;--red:#c23a2b;--green:#0a7a3e;--soft:#f6f7f9;--wbg:#fff8e6;--wline:#e3a008;--wink:#6b4a08}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:60px}
+  body{margin:0;background:#fff;color:var(--ink);font:15px/1.7 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+  a{color:var(--blue)}
+  /* 머리띠: 위 줄은 스크롤로 사라지고 탭 줄만 붙어 있음 */
+  .top{position:static;top:0;z-index:20;background:var(--bar);color:#fff}
+  .top .in{max-width:1240px;margin:0 auto;padding:0 24px}
+  .r1{height:62px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
+  .brand i{font-style:normal;color:#9fc6ff}
+  .brand small{font-size:.72rem;font-weight:600;color:#b8bec6;letter-spacing:0}
+  .snap{margin-left:auto;white-space:nowrap;font-size:.78rem;color:#c9ced5}
+  .snap b{color:#fff;font-weight:650}
+  .r2{height:44px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0}
+  .r2 a{flex:0 0 auto;height:44px;display:flex;align-items:center;padding:0 9px;color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;position:relative}
+  .r2 a:hover{color:#9fc6ff}
+  .r2 a.sub{font-weight:600;color:#d5dae0}
+  .r2 a[aria-current="true"]::after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:3px;background:#5aa2ff;border-radius:2px 2px 0 0}
+  .info{background:var(--blue2);color:#fff;font-size:.82rem;padding:10px 24px;text-align:center}
+  .info b{font-weight:750}
+  .page{max-width:1240px;margin:0 auto;padding:30px 24px 80px}
+  h1{margin:0 0 18px;font-size:1.65rem;font-weight:750;letter-spacing:-.03em}
+  h2{margin:52px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:1.3rem;font-weight:750;letter-spacing:-.02em}
+  h3{margin:28px 0 10px;font-size:1.02rem;font-weight:750}
+  h4{margin:16px 0 6px;font-size:.92rem;font-weight:750}
+  p{margin:8px 0}
+  ul{padding-left:20px}
+  .lead{margin:12px 0 20px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:4px;background:var(--soft);font-size:.95rem;line-height:1.75}
+  .lead ul{margin:6px 0 0;padding-left:20px}
+  .warn{margin:14px 0;padding:10px 14px;border:1px solid var(--wline);border-radius:4px;background:var(--wbg);color:var(--wink);font-size:.88rem}
+  /* 표 */
+  .tw{overflow-x:auto;margin:10px 0 20px;border-bottom:1px solid var(--line)}
+  table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:.88rem}
+  th,td{padding:9px 12px;text-align:left;vertical-align:top}
+  thead th{background:#fff;border-bottom:2px solid #d9dde2;font-size:.8rem;font-weight:750;color:#222;white-space:nowrap;vertical-align:middle}
+  td{border-bottom:1px solid #eceef1;background:#fff}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:#f5f8fc}
+  td.c,th.c{text-align:center;white-space:nowrap}
+  table.wide{min-width:900px;font-size:.8rem;table-layout:fixed}
+  table.wide th{white-space:normal}
+  table.wide th,table.wide td{padding:8px 8px}
+  /* 발표 스크립트 */
+  .slide{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;break-inside:avoid}
+  .slide header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:.92rem;font-weight:750}
+  .slide header span{font-weight:500;color:var(--sub);font-size:.8rem;white-space:nowrap}
+  .slide .say{padding:12px 18px;font-size:16.5px;line-height:1.9}
+  .slide .note{padding:8px 18px 12px;border-top:1px dashed var(--line);color:var(--sub);font-size:.82rem}
+  /* 꼬리표와 판정 표시 */
+  .tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:3px;background:#eef1f5;color:#555566;font-size:.7rem;font-weight:700;vertical-align:middle;white-space:nowrap}
+  .yn{display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:3px;font-size:.72rem;font-weight:700;white-space:nowrap}
+  .yn.no{background:#eef1f5;color:#555566}
+  .yn.part{background:var(--wbg);color:#92610a;border:1px solid var(--wline)}
+  .yn.tgt{background:#fdecea;color:var(--red);border:1px solid #eeb0a8}
+  table.wide .yn{white-space:normal}
+  /* 참석자 카드 */
+  .person{margin:14px 0;padding:14px 18px;border:1px solid var(--line);border-radius:6px;break-inside:avoid}
+  .person h3{margin:0 0 2px;font-size:1.05rem}
+  .person .who{margin-bottom:10px;color:var(--sub);font-size:.82rem}
+  .person dl{display:grid;grid-template-columns:120px 1fr;gap:0;margin:0;border-top:1px solid var(--line);font-size:.9rem}
+  .person dt,.person dd{padding:8px 0;border-bottom:1px solid var(--line)}
+  .person dt{font-weight:750;color:var(--blue);font-size:.84rem}
+  .person dd{margin:0}
+  .person dl>:nth-last-child(-n+2){border-bottom:0}
+  .person ul{margin:0;padding-left:18px}
+  q{quotes:"「" "」"}
+
+  /* 11. 발표 연습 */
+  .pv{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+  .pv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .pv-bar .cnt{font-weight:750;font-variant-numeric:tabular-nums}
+  .pv-bar .ttl{font-weight:750;font-size:.95rem}
+  .pv-bar .pg{color:var(--sub);font-size:.78rem}
+  .pv-bar .sp{flex:1}
+  .pv-btn{height:36px;padding:0 14px;border:1px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .pv-btn.pri{background:var(--blue);color:#fff}
+  .pv-btn:disabled{opacity:.35;cursor:default}
+  .pv-time{font-variant-numeric:tabular-nums;font-size:.84rem;color:var(--sub);white-space:nowrap}
+  .pv-time b{color:var(--ink)}
+  .pv-stage{position:relative;background:#eef1f5;display:flex;justify-content:center}
+  .pv-stage img{display:block;width:100%;max-width:1000px;aspect-ratio:16/9;object-fit:contain;cursor:pointer;user-select:none}
+  .pv-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;border:0;border-radius:4px;background:rgba(33,33,33,.55);color:#fff;font-size:1.6rem;cursor:pointer}
+  .pv-arrow:hover{background:rgba(33,33,33,.8)}
+  .pv-arrow:disabled{opacity:.15;cursor:default}
+  .pv-arrow.l{left:10px}.pv-arrow.r{right:10px}
+  .pv-script{padding:18px 26px 22px;font-size:18px;line-height:1.95;white-space:pre-line;border-top:1px solid var(--line)}
+  .pv-next{padding:10px 26px;border-top:1px dashed var(--line);color:var(--sub);font-size:.82rem}
+  .pv-dots{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}
+  .pv-dots button{min-width:38px;height:30px;padding:0 6px;border:1px solid var(--chip);border-radius:4px;background:#fff;font:inherit;font-size:.78rem;cursor:pointer}
+  .pv-dots button[aria-current="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:750}
+  .pv-help{color:var(--sub);font-size:.8rem;margin:8px 0 0}
+  /* 발표 화면(전체 창): 위 장 그림, 아래 멘트 */
+  body.pv-on{overflow:hidden}
+  .pv.full{position:fixed;inset:0;z-index:100;border:0;border-radius:0;display:flex;flex-direction:column;background:#1b1d21}
+  .pv.full .pv-bar{background:var(--bar);color:#fff;border-color:#333}
+  .pv.full .pv-bar .pg,.pv.full .pv-time{color:#b8bec6}
+  .pv.full .pv-time b{color:#fff}
+  .pv.full .pv-stage{background:#1b1d21;flex:0 0 auto}
+  .pv.full .pv-stage img{max-width:none;width:auto;height:min(58vh,calc((100vw - 140px)*9/16))}
+  .pv.full .pv-script{flex:1;overflow:auto;background:#fff;font-size:21px;border:0}
+  .pv.full .pv-next{background:#fff}
+  .pv.full .pv-dots{display:none}
+  @media (max-width:640px){.pv-script{padding:14px 16px;font-size:16px}.pv-arrow{width:36px;height:54px}}
+  @media print{.pv{display:none}}
+  @media (max-width:640px){
+    .top .in,.page{padding-left:14px;padding-right:14px}
+    .snap{display:none}
+    .person dl{grid-template-columns:1fr}
+    .person dt{border-bottom:0;padding-bottom:0}
+    .slide .say{font-size:16px}
+  }
+  @media print{.top{position:static}.r2{display:none}.page{padding:0}h2{break-before:page}h2:first-of-type{break-before:auto}tbody tr:hover td{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="r1">
+    <div class="brand">에너지절감SW <i>간담회</i><small>발표 연습</small></div>
+    <div class="snap">회의 <b>2026. 12. 8.(화) 14:00~16:00</b></div>
+  </div>
+</div></header>
+<div class="info">발표자료 장 그림과 멘트 · 표지와 14장 · <b>→</b> 다음 장, <b>←</b> 이전 장, <b>F</b> 발표 화면</div>
+<main class="page">
+<div class="pv" id="pv" tabindex="-1">
+  <div class="pv-bar">
+    <span class="cnt" id="pvCnt">1 / 15</span>
+    <span class="ttl" id="pvTtl"></span>
+    <span class="pg" id="pvPg"></span>
+    <span class="sp"></span>
+    <span class="pv-time">이 장 <b id="pvT1">0:00</b> · 전체 <b id="pvT2">0:00</b></span>
+    <button class="pv-btn" id="pvTimer" type="button">시간 재기</button>
+    <button class="pv-btn" id="pvPrev" type="button">◀ 이전</button>
+    <button class="pv-btn" id="pvNextB" type="button">다음 ▶</button>
+    <button class="pv-btn pri" id="pvFull" type="button">발표 화면</button>
+  </div>
+  <div class="pv-stage">
+    <img id="pvImg" alt="">
+    <button class="pv-arrow l" id="pvL" type="button" aria-label="이전 장">‹</button>
+    <button class="pv-arrow r" id="pvR" type="button" aria-label="다음 장">›</button>
+  </div>
+  <div class="pv-script" id="pvScript"></div>
+  <div class="pv-next" id="pvNext"></div>
+  <div class="pv-dots" id="pvDots"></div>
+</div>
+<p class="pv-help">키보드: → 또는 Space 다음 장, ← 이전 장, F 발표 화면, Esc 나가기. 그림을 누르면 다음 장으로 넘어갑니다. 휴대폰에서는 그림을 옆으로 밀어 넘깁니다.</p>
+</main>
+<script>
+(()=>{const D=[{"t": "표지", "p": "P.00", "s": "우선 자료를 보시겠습니다.\n이미 보셨겠지만, 이해하시는 바가 서로 다를 수 있기 때문에\n논의의 초점을 맞추기 위해서 핵심만 짚어드리겠습니다.\n\n내년 과기정통부 사업으로\n저희 협회에서는 에너지절감SW 공공구매 활성화라는 지원사업을 수행할 예정입니다.\n관련해서 다양한 SW가 있을 수 있기 때문에 무엇을 측정하고 어떻게 측정해야 할지,\n측정 대상과 측정 방법 두 가지를 집중적으로 논의하려고 합니다.", "img": "img/s00.jpg"}, {"t": "1장 · 전력 소모 비교와 소프트웨어의 역할", "p": "P.01", "s": "AI데이터센터 하나를 3인 가구로 환산해 보면 11만 가구 만큼의 전력을 사용한다고 합니다\n학습용 GPU 하나의 전력 소모량이 일반 CPU보다 크고\n그런 GPU를 하나의 랙에 수십개(72개)씩 집적합니다.\n그게 최대 부하로 학습이 돌아가고 있고\n그렇게 사용한 전기가 열의 형태로 나오기 때문에 열을 식히는데도 많은 에너지가 소모됩니다.\n\n이런 전력 소모의 특성 때문에 2030년까지 전 세계 데이터센터의 전력 소모량이 2배 정도 증가할 예상하고 있고요.\nHW보다는 SW로 절감되는 효과가 더욱 커질 수 있다는 점, 그 효과를 어떻게 측정할지 기준을 마련하는 게 이 사업의 의미인 듯 합니다", "img": "img/s01.jpg"}, {"t": "2장 · 에너지 절감 대상 영역과 조건", "p": "P.02", "s": "측정 대상이 되는 SW의 영역을 살펴보면,\n에너지를 낮추는 목적으로 개발된 SW가 HW의 전력을 직접적으로 효율화하는 영역과\n연산량, 전송량, 자원 사용량을 감소하게 함으로써 같은 일에 드는 전력을 감소시키는 효과를 얻는 간접적인 영역으로 구분될 것 같습니다.\n엄현상 교수님께서는 이걸 전력 대 성능비라는 명확한 용어로 정리해 주시더라고요.\n\n결국, 측정 대상에 대해서는 여기 보시는 것처럼, 해당 기능이 있을 때와 없을 때, 동일한 환경에서 효율 측정이 가능해야 한다는 게 전제 조건입니다", "img": "img/s02.jpg"}, {"t": "3장 · 계획안 요약", "p": "P.03", "s": "지금까지 말씀 드린 취지를 담고 있는 저희 사업 계획안입니다.\n관련 SW 현황을 파악하는 실태조사, 측정기준 마련, 조달 및 법제도 연구라는 세 가지 과업으로 구성되어 있고,\n궁극적으로는 이 사업을 통해서 공공부문 적용 확산과 글로벌 AI SW공급망 대응 기반을 구축하고자 하는 목적을 갖고 있습니다", "img": "img/s03.jpg"}, {"t": "4장 · 추진 방향", "p": "P.04", "s": "사업 진행 순서는 이렇게 될 것 같습니다.\n측정 대상에 대한 전제 조건을 말씀 드렸습니다만, 그걸로는 너무 러프합니다.\n대상이 되는 영역을 명확하게 해야 하고요.\n그 대상이 식별되면 유형이 여러 가지일 수 있겠습니다만, 어디서부터 어디까지 측정할지에 대한 측정 경계와 측정 기준이 구체적으로 도출되어야 합니다.\n여기까지 마무리되면 실태조사를 통해서 관련 SW 현황을 살펴보고 실제로 측정 테스트를 해보면서\n그때까지 마련한 측정 대상과 측정 방법이 적합한지 검증하고 실제 적용할 수 있는 측정 기준을 수립하게 됩니다.\n그 기준을 공공 구매라는 조달 체계에 접목시킬 수 있도록 제도 개선 연구를 하게 되는 프로세스입니다.\n\n우선 측정대상을 식별하기 위한 내용부터 짚어보겠습니다.", "img": "img/s04.jpg"}, {"t": "5장 · 측정 대상 식별", "p": "P.05", "s": "측정 대상을 식별하기 위해서 AI데이터센터를 예시로 들었습니다.\n전력 절감이 가장 필요한 영역, 그리고 HW와 SW가 다양하게 활용되는 영역이 어딘가 했을 때 대표적으로 AI데이터센터였습니다\nAI데이터센터의 구성 요소를 여러 가지 레이어로 구분해서 SW영역들을 식별하려고 했습니다.\n\n자료 보시면 시설인프라와 IT인프라 등으로 구분했고 그 안에서도 시설 인프라는 전력 공급, 냉각 및 공조, IT장비 등으로 영역을 구분했고\n그 안에 들어가는 제품 및 서비스들을 리스트업해서 HW, SW로 구분했습니다.\n\n다만 AI데이터센터의 구성 요소가 워낙 방대하다보니 어디까지 포함시키고 말지 정하기 쉽지 않다는 말씀도 들었습니다.", "img": "img/s05.jpg"}, {"t": "6장 · 측정 영역 인증 제도", "p": "P.06", "s": "이 영역들에 대해서 에너지 절감으로 적용되는 국내외 제도를 매칭해 봤습니다.\n전력 공급에는 고효율에너지기자재인증제도가 있고 기후부 장관이 지정하는 시험기관이 조명, 전력 등의 HW에 대해서 인증\n녹색인증(그린IT)은 신청기업이 KOLAS 공인시험기관에 공인시험성적서를 제출해서 인증\nK-Perf는 인증은 아니고 검증 상태이고, 서버형 국산 NPU에 대해서 전력과 성능을 측정하는 모델\nGS인증은 성능효율성 등의 자원 사용량은 측정하지만 전력과의 성능비로 환산하지는 않는 것으로 알고 있음\n\n그런데 여기 붉은 상자로 표시한 SW 중심 영역은 측정 방법을 정해 놓은 제도가 거의 없습니다.\n녹색인증은 절감 효과를 보긴 하지만 어떻게 측정하라는 방법은 없고, GS인증에는 전력 항목 자체가 없습니다.\n그러다 보니 녹색인증을 받은 기업들도 각자 테스트 환경과 조건이 다 달라서, 하나의 기준으로 공통화하기는 어렵다는 말씀을 들었습니다.\n그래서 처음부터 하나로 묶기보다는 영역을 나눠서 접근할 수밖에 없을 것 같습니다.\n\n계통 연계는 kWh를 줄이는 게 아니라 순간 전력(kW)을 줄이는 거라서 점선으로 따로 뒀습니다.", "img": "img/s06.jpg"}, {"t": "7장 · 주요 인증 제도 개요(국내)", "p": "P.08", "s": "국내 제도를 좀 더 들여다보면,\n녹색인증은 공공구매 우대로 이어지는 경로가 있는데, 신청자가 낸 시험성적서로 판정하고 SW 에너지 측정 방법은 따로 없습니다.\nK-Perf는 인증이 아니라 시험, 검증 단계이고, 전력은 가속기 카드 한 장만 잽니다.\nAI-BMT는 전력을 실제로 재지 않고 제조사 사양 값을 쓰고요\nGS인증은 시험기관이 직접 시험하는 체계는 잘 갖춰져 있는데 전력 항목이 없습니다.", "img": "img/s07.jpg"}, {"t": "8장 · 주요 인증 제도 개요(해외)", "p": "P.09", "s": "해외는 같은 틀로 정리했습니다.\nSW 절감을 재는 방법이 가장 구체적인 건 독일 Blue Angel이었습니다.\n아무것도 안 할 때, 대기 상태, 실제 사용할 때 이렇게 세 단계로 재고, 10번 이상 반복해서 편차가 5% 안에 들어와야 합니다.", "img": "img/s08.jpg"}, {"t": "9장 · 측정 방법(안) ① 시설 제어, IT 장비", "p": "P.10", "s": "여기서부터는 측정 방법입니다.\n앞에서 본 붉은 상자 영역들을 하나씩 나눠서, 어디서부터 어디까지 잴지(측정 경계)와 어떻게 잴지 1안부터 3안까지 정리해 봤습니다.\n1안이 기본이고, 2안, 3안은 현장 여건이 안 될 때 보완하는 방법입니다.\n\n예를 들어 냉각 제어는 IT 부하나 외기 조건이 같을 때 제어 SW를 실행한 경우와 그렇지 않은 경우를 비교하는 게 1안입니다.\n이 부분은 사전에 요즘 AIDC를 디지털 트윈으로 구현해서, 자원을 증설하거나 배치를 바꿨을 때 전력이나 냉각이 어떻게 달라지는지 미리 시뮬레이션해 본다는 말씀을 들었습니다.\n그렇게 되면 시뮬레이션으로도 볼 수 있을 텐데, 그때도 적용 전(as-is)과 적용 후(to-be)를 뭘로 볼 거냐는 여전히 정해야 할 것 같습니다.\n\n아래 8가지는 어떤 영역이든 공통으로 정해야 하는 요소들입니다.\n특히 측정 경계, 기능 단위, 기준상태, 성능 유지 조건이 먼저 정해져야 숫자를 비교할 수 있을 것 같습니다.", "img": "img/s09.jpg"}, {"t": "10장 · 측정 방법(안) ② 인프라 SW", "p": "P.11", "s": "인프라 SW는 저희 4개 우선 유형대로 나눴습니다.\n클라우드는 서버를 모으고 끄는 기능이라서, 꺼진 서버까지 포함해서 서버 묶음 전체를 봐야 절감이 보입니다.\n클라우드 쪽에서는 자원을 얼마나 할당하느냐로 비용을 추산하고 있어서, 그 할당 규모를 보면 전력도 추산할 수 있을 거라는 말씀도 있었습니다.\n\n전력제어는 전력을 낮추면 작업 시간이 늘어날 수 있어서 시간도 같이 봐야 하고요.\nGPU 주파수를 바꾸는 것만 해도 성능과 전력 사이에 트레이드오프가 있다고 하더라고요.\n\n전송최적화는 전송량은 줄어도 압축하느라 서버 전력이 늘 수 있어서, 보내는 쪽과 받는 쪽 서버를 같이 재야 합니다.\n예를 들어 100GB 보낼 걸 50GB로 줄였다면, 그 차이를 에너지로 바꾸는 산식이 따로 필요할 것 같고요.\n측정 범위도 서버와 클라이언트 전 구간으로 볼지, 데이터센터 안에서 서버부터 스위치까지만 볼지에 따라 달라질 수 있어서, 이 부분은 이사님께서 경험이 있으시니 논의 때 말씀 부탁드리겠습니다.\n\n결국, 모든 비교는 처리량이나 응답 속도 같은 서비스 수준이 그대로 유지된다는 게 전제입니다.", "img": "img/s10.jpg"}, {"t": "11장 · 측정 방법(안) ③ AI 워크로드", "p": "P.12", "s": "AI 워크로드는 서빙(추론), 학습, 업무 응용 SW로 나눴습니다.\n서빙은 같은 HW, 같은 모델, 같은 정확도에서 서빙 SW만 바꿔서 토큰당 에너지를 비교하는 게 1안입니다.\n\n사전에 들은 얘기 중에 재밌었던 게, AI 서비스에서 답변이 틀려서 몇 번씩 다시 돌리는 걸 한두 번 만에 끝내면 그만큼 자원이 덜 든다는 거였습니다.\n결국 정확도를 높이고 자원을 잘 예측하는 것 자체가 간접적인 절감이 되는 거라서, 이런 것도 측정 대상으로 볼 수 있을지 궁금합니다.\n\n다만 어디까지 재느냐에 따라 숫자가 크게 달라집니다.\n구글 사례를 보면 같은 질문 하나도 가속기만 재면 0.10Wh, 시설까지 포함하면 0.24Wh로 두 배 넘게 차이가 난다고 합니다.\n그리고 최적화가 항상 에너지를 줄이는 것도 아니어서, 어떤 기법은 조건에 따라 오히려 25% 정도 늘었다고 합니다.\n그래서 부하 조건별로 결과를 같이 보여줘야 할 것 같습니다.", "img": "img/s11.jpg"}, {"t": "12장 · 본 사업 측정 방법 연구 방향", "p": "P.13", "s": "그래서 저희가 내년에 하려는 연구 방향을 정리하면 세 가지입니다.\n첫째, 모든 영역에 공통으로 적용하는 측정 기준을 만들고,\n둘째, 앞에서 본 영역별로 측정 경계와 기본 측정 방법을 정하고,\n셋째, 시험실에서 제품을 시험하는 단계와 공공기관에 도입한 뒤 현장에서 실제 절감을 확인하는 단계, 이렇게 두 단계로 검증하는 방식입니다.\n\n엄현상 교수님께서는 설정이나 실행 같은 여러 특성 값들이 전력 대 성능비와 어떤 상관관계가 있는지를 분석해야 정확하게 알 수 있고, 그러려면 파일럿 시스템도 필요하다고 말씀해 주셨습니다.\n또 상황에 따라 계속 바뀌는 동적인 최적화까지 인증하기는 어렵다는 말씀도 주셔서, 그런 건 연구, 검증 영역으로 나눠서 보려고 합니다.\n\n실태조사는 4개 유형 전부 하고, 시범 측정은 전력제어, 클라우드, AI 서빙부터 검토하고 있습니다.", "img": "img/s12.jpg"}, {"t": "13장 · 측정 결과의 구매 및 조달 연계", "p": "P.14", "s": "마지막으로, 이렇게 측정한 결과를 실제 구매로 어떻게 연결할지입니다.\nSW진흥법에 에너지라는 말은 없지만, 자원을 효율적으로 쓰는지 보는 자리는 이미 있습니다.\nGS인증의 성능효율성, 직접구매 때 하는 품질성능 평가시험, 기술성 평가의 자원사용률 항목 같은 것들입니다.\n\n여기에 측정 결과가 들어가면, GS인증 제품이 제3자단가계약이나 직접구매로 연결되는 지금의 상용SW 구매 경로를 그대로 탈 수 있을 것 같습니다.\n평가시험이나 기술성 평가는 지금 규정 안에서도 가능하고, GS 지표나 직접구매 대상은 고시 개정이 필요합니다.\n\n그러려면 측정 방법이 제품 단위로, 시험기관이 똑같이 반복할 수 있는 방식이어야 합니다.\n사전에 측정의 최소 단위를 어떻게 볼지 여쭤봤던 것도 이 때문인데, 결국 하나의 제품이나 서비스로 판매되는 단위로 따로 구분해서 잴 수 있어야 할 것 같습니다.\n조문 해석은 저희 검토안이라서 법률, 조달 전문가 검토를 더 받을 예정입니다.", "img": "img/s13.jpg"}, {"t": "14장 · 논의 사항", "p": "P.15", "s": "오늘 의견을 듣고 싶은 건 크게 네 가지입니다.\n첫째, 측정 대상 범위가 맞는지, 더하거나 빼야 할 영역이 있는지,\n둘째, 측정 경계와 측정 방법이 현장에서 실제로 가능한지,\n셋째, 공통 기준과 검증 방식, 그리고 구매, 조달로 연결하는 경로가 적절한지,\n넷째, 내년 시범 측정에 어떤 제품이나 현장이 참여할 수 있을지입니다.", "img": "img/s14.jpg"}];let i=0,full=false,run=false,t0=0,tAll=0,tSlide=0,last=0;
+const $=id=>document.getElementById(id),pv=$('pv');
+const dots=$('pvDots');D.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.textContent=k?k:'표지';b.title=d.t;b.onclick=()=>go(k);dots.appendChild(b)});
+const fmt=s=>{s=Math.floor(s/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tick(){if(!run)return;const n=Date.now();tAll+=n-last;tSlide+=n-last;last=n;$('pvT1').textContent=fmt(tSlide);$('pvT2').textContent=fmt(tAll);requestAnimationFrame(tick)}
+function go(k){if(k<0||k>=D.length)return;i=k;const d=D[i];$('pvImg').src=d.img;$('pvImg').alt=d.t;$('pvTtl').textContent=d.t;$('pvPg').textContent='멘트 '+d.p;
+$('pvCnt').textContent=(i+1)+' / '+D.length;$('pvScript').textContent=d.s;$('pvScript').scrollTop=0;
+$('pvNext').textContent=i<D.length-1?'다음 장: '+D[i+1].t+' — '+D[i+1].s.split('\n')[0]:'마지막 장입니다.';
+[$('pvPrev'),$('pvL')].forEach(b=>b.disabled=i===0);[$('pvNextB'),$('pvR')].forEach(b=>b.disabled=i===D.length-1);
+[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+tSlide=0;$('pvT1').textContent='0:00';if(D[i+1]){const p=new Image();p.src=D[i+1].img}}
+function setFull(on){full=on;pv.classList.toggle('full',on);document.body.classList.toggle('pv-on',on);$('pvFull').textContent=on?'나가기 (Esc)':'발표 화면';if(on)pv.focus()}
+$('pvPrev').onclick=$('pvL').onclick=()=>go(i-1);$('pvNextB').onclick=$('pvR').onclick=$('pvImg').onclick=()=>go(i+1);
+$('pvFull').onclick=()=>setFull(!full);
+$('pvTimer').onclick=()=>{run=!run;$('pvTimer').textContent=run?'멈춤':'시간 재기';if(run){last=Date.now();tick()}};
+$('pvTimer').ondblclick=()=>{tAll=tSlide=0;$('pvT1').textContent=$('pvT2').textContent='0:00'};
+function inView(){const r=pv.getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.3}
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(!full&&!inView())return;const k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||(full&&k===' ')){e.preventDefault();go(i+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(i-1)}
+else if(k==='f'||k==='F'){e.preventDefault();setFull(!full)}else if(k==='Escape'&&full){setFull(false)}else if(k==='Home'&&full){go(0)}else if(k==='End'&&full){go(D.length-1)}});
+let sx=null;const st=pv.querySelector('.pv-stage');st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(i+(dx<0?1:-1))});
+go(0)})();
+</script>
+</body>
+</html>
