@@ -1304,7 +1304,7 @@ go(0)})();
 (()=>{const as=[...document.querySelectorAll('.r2 a')];const map=new Map(as.map(a=>[a.getAttribute('href').slice(1),a]));
 const hs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
 function on(){let cur=hs[0];for(const h of hs){if(h.getBoundingClientRect().top<120)cur=h}
-as.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(cur.id);a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'nearest'})}
+const a=map.get(cur.id);if(a.getAttribute('aria-current')==='true')return;as.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true');const n=a.parentElement,r=a.getBoundingClientRect(),q=n.getBoundingClientRect();if(r.left<q.left||r.right>q.right)n.scrollLeft+=r.left-q.left-16}
 addEventListener('scroll',on,{passive:true});on()})();
 </script>
 </body>
